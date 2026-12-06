@@ -8,6 +8,7 @@ import unicodedata
 from dataclasses import dataclass
 
 from config.loader import KeywordConfig
+from scrapers.location import is_allowed_location
 from scrapers.types import JobCandidate, KeywordMatchResult
 
 _NON_ALNUM_RE = re.compile(r"[^0-9a-z]+")
@@ -37,9 +38,11 @@ class KeywordMatcher:
         self._context_exclude_patterns = self._build_patterns(
             keywords.context_exclude_keywords
         )
+        self._allowed_countries = keywords.allowed_countries
+        self._allow_unknown_location = keywords.allow_unknown_location
 
     def match_candidate(self, candidate: JobCandidate) -> KeywordMatchResult | None:
-        """Require a title role match and reject excluded title or card-context terms."""
+        """Require a title role match, no excluded keywords, and an allowed location."""
         normalized_title = normalize_text(candidate.title_text)
         if not normalized_title:
             return None
@@ -51,6 +54,15 @@ class KeywordMatcher:
             normalized_context = normalize_text(candidate.context_text)
             if normalized_context and self._find_matches(
                 normalized_context, self._context_exclude_patterns
+            ):
+                return None
+
+        if self._allowed_countries:
+            location_source = candidate.location or candidate.context_text
+            if not is_allowed_location(
+                location_source,
+                self._allowed_countries,
+                allow_unknown=self._allow_unknown_location,
             ):
                 return None
 

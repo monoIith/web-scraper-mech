@@ -14,6 +14,7 @@ from config.settings import settings
 from models.job_posting import JobPosting
 from scrapers.builder import JobPostingBuilder
 from scrapers.extraction import Extractor
+from scrapers.extraction.ats import detect_ats_board, extract_from_board
 from scrapers.extraction.dom import extract_candidates_from_html
 from scrapers.navigator import Navigator
 from scrapers.result import ScrapeResult, ScrapeStatus
@@ -41,6 +42,29 @@ class Scraper:
         """Scrape a company and return observable status metadata."""
         start_time = monotonic()
         last_result: ScrapeResult | None = None
+
+        board = detect_ats_board(self.careers_url)
+        if board is not None:
+            try:
+                candidates = await extract_from_board(board)
+                jobs = self._build_job_postings(candidates, keywords)
+                strategy = f"ats:{board.provider}"
+                status = ScrapeStatus.OK if jobs else ScrapeStatus.EMPTY
+                self.logger.info(
+                    f"Found {len(jobs)} unique job postings via {strategy}"
+                )
+                return ScrapeResult(
+                    company=self.company_name,
+                    status=status,
+                    jobs=jobs,
+                    strategy=strategy,
+                    duration_seconds=monotonic() - start_time,
+                )
+            except Exception as exc:
+                self.logger.warning(
+                    f"ATS API extraction failed for {board.provider}; "
+                    f"falling back to browser: {exc}"
+                )
 
         async with async_playwright() as playwright:
             for attempt in range(1, settings.SCRAPE_RETRY_ATTEMPTS + 1):

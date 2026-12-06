@@ -257,7 +257,17 @@
     "director",
     "vp",
     "vice president",
-    "chief"
+    "chief",
+    "machinist",
+    "machinists",
+    "operator",
+    "operators"
   ],
-  "context_exclude_keywords": []
+  "context_exclude_keywords": [],
+  "allowed_countries": [
+    "US",
+    "CA",
+    "GB"
+  ],
+  "allow_unknown_location": true
 }

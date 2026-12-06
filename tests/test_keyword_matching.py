@@ -147,6 +147,7 @@ def test_configured_keywords_match_entry_level_genres_and_filter_noise():
             JobCandidate(
                 title_text=title,
                 context_text=context,
+                location=context,
                 url="https://example.com/jobs/match",
             )
         )
@@ -159,6 +160,9 @@ def test_configured_keywords_match_entry_level_genres_and_filter_noise():
         ("Staff Thermal Engineer", "Full-time"),
         ("Principal Manufacturing Engineer", "Full-time"),
         ("Director of Mechanical Engineering", "Full-time"),
+        ("CNC Machinist", "Full-time"),
+        ("Manufacturing Assembly Operator", "Full-time"),
+        ("Mechanical Engineer I", "Bangalore, India"),
         ("Accountant", "Full-time"),
     ]
     for title, context in should_reject:
@@ -166,6 +170,7 @@ def test_configured_keywords_match_entry_level_genres_and_filter_noise():
             JobCandidate(
                 title_text=title,
                 context_text=context,
+                location=context,
                 url="https://example.com/jobs/reject",
             )
         )

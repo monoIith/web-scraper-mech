@@ -9,7 +9,9 @@ from playwright.async_api import Page
 
 from scrapers.types import JobCandidate
 
-from . import dom, embedded, jsonld
+from . import ats, dom, embedded, jsonld
+
+__all__ = ["ExtractionResult", "Extractor", "ats", "dom", "embedded", "jsonld"]
 
 
 @dataclass(frozen=True)

@@ -79,11 +79,13 @@ Edit `config/keywords.json` to fine-tune job filtering:
     "principal",
     "director"
   ],
-  "context_exclude_keywords": []
+  "context_exclude_keywords": [],
+  "allowed_countries": ["US", "CA", "GB"],
+  "allow_unknown_location": false
 }
 ```
 
-**How it works:** a posting candidate must match at least one `role_keywords` entry in its title, match zero `exclude_keywords` in its title, and (if configured) match zero `context_exclude_keywords` in its same-card context metadata.
+**How it works:** a posting candidate must match at least one `role_keywords` entry in its title, match zero `exclude_keywords` in its title, match zero `context_exclude_keywords` in its same-card context metadata, and (when `allowed_countries` is non-empty) match an allowed country (`US`, `CA`, `GB`).
 
 ### Site Profiles
 

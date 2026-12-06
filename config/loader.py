@@ -30,13 +30,17 @@ class KeywordConfig:
     role_keywords: tuple[str, ...]
     exclude_keywords: tuple[str, ...] = ()
     context_exclude_keywords: tuple[str, ...] = ()
+    allowed_countries: tuple[str, ...] = ()
+    allow_unknown_location: bool = True
 
-    def as_dict(self) -> dict[str, list[str]]:
-        """Return the keyword lists in dictionary form."""
+    def as_dict(self) -> dict[str, Any]:
+        """Return the keyword configuration in dictionary form."""
         return {
             "role_keywords": list(self.role_keywords),
             "exclude_keywords": list(self.exclude_keywords),
             "context_exclude_keywords": list(self.context_exclude_keywords),
+            "allowed_countries": list(self.allowed_countries),
+            "allow_unknown_location": self.allow_unknown_location,
         }
 
 
@@ -115,10 +119,22 @@ def _parse_keywords(data: Any) -> KeywordConfig:
     context_exclude_keywords = _parse_optional_keyword_list(
         data.get("context_exclude_keywords"), "context_exclude_keywords"
     )
+    allowed_countries = tuple(
+        code.upper()
+        for code in _parse_optional_keyword_list(
+            data.get("allowed_countries"), "allowed_countries"
+        )
+    )
+    raw_allow_unknown = data.get("allow_unknown_location", True)
+    if not isinstance(raw_allow_unknown, bool):
+        raise ConfigError("Keyword config field 'allow_unknown_location' must be a boolean")
+
     return KeywordConfig(
         role_keywords=role_keywords,
         exclude_keywords=exclude_keywords,
         context_exclude_keywords=context_exclude_keywords,
+        allowed_countries=allowed_countries,
+        allow_unknown_location=raw_allow_unknown,
     )
 
 

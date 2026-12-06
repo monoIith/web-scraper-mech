@@ -23,5 +23,4 @@ class KeywordMatchResult:
     """Keyword match details for a job candidate."""
 
     matched_role_keywords: tuple[str, ...]
-    matched_internship_keywords: tuple[str, ...]
-    used_context: bool
+    used_context: bool = False

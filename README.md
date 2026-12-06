@@ -1,6 +1,6 @@
-# SWE Internship Scraper
+# Mechanical Engineering Jobs Scraper
 
-An automated job scraper that monitors software engineering internship opportunities across multiple company career pages. It now uses a layered raw-scraping flow: load the page with a browser fingerprint that looks like a returning user, extract structured data from the rendered page first, fall back to DOM heuristics when needed, then filter by keywords, store new results in Supabase, and send Discord notifications for new opportunities.
+An automated job scraper that monitors entry-level and new-grad full-time mechanical engineering opportunities across multiple company career pages. It uses a layered raw-scraping flow: load the page with a browser fingerprint that looks like a returning user, extract structured data from the rendered page first, fall back to DOM heuristics when needed, then filter by keywords, store new results in Supabase, and send Discord notifications for new opportunities.
 
 https://discord.gg/CcDDP5Mk9K
 
@@ -19,9 +19,9 @@ Help expand the scraper's reach by adding more companies and improving keyword m
 
 ### Adding Companies
 
-When adding companies, look for career pages that are already filtered for internships rather than general job boards. These work much better because:
+When adding companies, look for career pages that are already filtered for full-time mechanical/hardware/engineering roles rather than general company portals. These work much better because:
 
-- **Internship-specific portals** (like `company.com/internships`) already show relevant roles
+- **Pre-filtered portals** (filtered by department/discipline and full-time/early-career) already show relevant roles
 - **Pre-filtered pages** reduce noise and improve job detection accuracy
 - **Direct job listings** work better than landing pages that require navigation
 
@@ -44,14 +44,14 @@ Edit `config/company_urls.json` to add more companies to monitor:
 
 **Important URL Requirements:**
 - **Public and accessible** - No login/authentication required
-- **Pre-filtered for internships** - URL should already show internship positions
+- **Pre-filtered for full-time engineering** - URL should show full-time / early-career mechanical or hardware positions when possible
 - **Direct job listings** - Should display actual job postings, not just a landing page
 - **Stable and reliable** - Company's official careers page that loads consistently
 - **Optional disable flag** - Set `"enabled": false` to temporarily skip a company without deleting it
 
 **Good URL Examples:**
-- `https://www.metacareers.com/jobs?roles[0]=Internship&q=software`
-- `https://jobs.apple.com/en-us/search?sort=relevance&location=united-states-USA&key=internship+software+intern`
+- `https://job-boards.greenhouse.io/andurilindustries`
+- `https://boards.greenhouse.io/bostondynamics`
 
 **Avoid:**
 - URLs requiring login or authentication
@@ -65,26 +65,25 @@ Edit `config/keywords.json` to fine-tune job filtering:
 ```json
 {
   "role_keywords": [
-    "software",
-    "sde", 
-    "swe",
-    "fullstack",
-    "backend",
-    "frontend",
-    "developer"
+    "mechanical",
+    "propulsion",
+    "mep",
+    "manufacturing"
   ],
-  "internship_keywords": [
+  "exclude_keywords": [
     "intern",
-    "internship", 
+    "internship",
     "co-op",
-    "student",
-    "university",
-    "college"
-  ]
+    "senior",
+    "staff",
+    "principal",
+    "director"
+  ],
+  "context_exclude_keywords": []
 }
 ```
 
-**How it works:** a single posting candidate must match at least one keyword from **both** groups to be included. Matching is title-first, with same-card job metadata used as a fallback when boards split role and internship labels across fields.
+**How it works:** a posting candidate must match at least one `role_keywords` entry in its title, match zero `exclude_keywords` in its title, and (if configured) match zero `context_exclude_keywords` in its same-card context metadata.
 
 ### Site Profiles
 
@@ -186,4 +185,4 @@ The scraper now logs a per-company summary with status, count, strategy, duratio
 
 ## GitHub Actions
 
-The workflow in this repo currently supports **manual** triggering via GitHub Actions `workflow_dispatch`. It runs under `xvfb-run` so the browser can fall back to a headful session in CI. If you want scheduled runs, add a `schedule` trigger to `.github/workflows/scrape-jobs.yml`.
+The workflow in [`.github/workflows/scrape-jobs.yml`](.github/workflows/scrape-jobs.yml) runs on a `*/15 * * * *` cron schedule and also supports manual triggering via GitHub Actions `workflow_dispatch`. It runs under `xvfb-run` so the browser can fall back to a headful session in CI.

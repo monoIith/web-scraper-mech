@@ -20,7 +20,7 @@ class FakeSupabaseService:
     async def get_job_stats(self):
         return {"total_jobs": 0, "companies": {}, "recent_jobs": 0}
 
-    async def cleanup_old_jobs(self, days_to_keep: int = 30):
+    async def cleanup_old_jobs(self, days_to_keep: int = 90):
         return None
 
 
@@ -42,8 +42,8 @@ def test_load_app_config_rejects_invalid_json(tmp_path):
     keywords_path.write_text(
         json.dumps(
             {
-                "role_keywords": ["software"],
-                "internship_keywords": ["intern"],
+                "role_keywords": ["mechanical engineer"],
+                "exclude_keywords": ["intern"],
             }
         ),
         encoding="utf-8",
@@ -61,7 +61,8 @@ def test_load_app_config_allows_empty_company_list(tmp_path):
         json.dumps(
             {
                 "role_keywords": [],
-                "internship_keywords": [],
+                "exclude_keywords": [],
+                "context_exclude_keywords": [],
             }
         ),
         encoding="utf-8",
@@ -71,7 +72,24 @@ def test_load_app_config_allows_empty_company_list(tmp_path):
 
     assert config.companies == ()
     assert config.keywords.role_keywords == ()
-    assert config.keywords.internship_keywords == ()
+    assert config.keywords.exclude_keywords == ()
+    assert config.keywords.context_exclude_keywords == ()
+
+
+def test_load_app_config_defaults_optional_exclusions(tmp_path):
+    companies_path = tmp_path / "company_urls.json"
+    keywords_path = tmp_path / "keywords.json"
+    companies_path.write_text(json.dumps({"companies": []}), encoding="utf-8")
+    keywords_path.write_text(
+        json.dumps({"role_keywords": ["mechanical engineer"]}),
+        encoding="utf-8",
+    )
+
+    config = load_app_config(companies_path=companies_path, keywords_path=keywords_path)
+
+    assert config.keywords.role_keywords == ("mechanical engineer",)
+    assert config.keywords.exclude_keywords == ()
+    assert config.keywords.context_exclude_keywords == ()
 
 
 @pytest.mark.asyncio
@@ -80,12 +98,12 @@ async def test_orchestrator_filters_companies_case_insensitively():
         enable_discord=False,
         app_config=AppConfig(
             companies=(
-                CompanyConfig(name="Intuit", url="https://example.com/intuit"),
-                CompanyConfig(name="Solana", url="https://example.com/solana"),
+                CompanyConfig(name="Anduril", url="https://example.com/anduril"),
+                CompanyConfig(name="Rivian", url="https://example.com/rivian"),
             ),
             keywords=KeywordConfig(
-                role_keywords=("software",),
-                internship_keywords=("intern",),
+                role_keywords=("mechanical engineer",),
+                exclude_keywords=("intern",),
             ),
         ),
         supabase_service=FakeSupabaseService(),
@@ -96,14 +114,14 @@ async def test_orchestrator_filters_companies_case_insensitively():
         return [
             JobPosting(
                 company=company.name,
-                title=f"{company.name} Software Intern",
+                title=f"{company.name} Mechanical Engineer",
                 url=f"https://example.com/{company.name.lower()}",
             )
         ]
 
     orchestrator.scrape_company = fake_scrape_company
 
-    jobs_by_company = await orchestrator.run_all_scrapers(company_filter="INT")
+    jobs_by_company = await orchestrator.run_all_scrapers(company_filter="AND")
 
-    assert list(jobs_by_company) == ["Intuit"]
-    assert jobs_by_company["Intuit"][0].title == "Intuit Software Intern"
+    assert list(jobs_by_company) == ["Anduril"]
+    assert jobs_by_company["Anduril"][0].title == "Anduril Mechanical Engineer"

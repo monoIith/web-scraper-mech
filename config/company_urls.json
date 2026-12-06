@@ -1,266 +1,204 @@
 {
   "companies": [
     {
-      "name": "Google",
-      "url": "https://www.google.com/about/careers/applications/jobs/results/?employment_type=INTERN&q=software&target_level=INTERN_AND_APPRENTICE&location=United%20States&location=Canada"
+      "name": "Anduril",
+      "url": "https://job-boards.greenhouse.io/andurilindustries"
     },
     {
-      "name": "Meta",
-      "url": "https://www.metacareers.com/jobs?roles[0]=Internship&q=software"
+      "name": "Apptronik",
+      "url": "https://job-boards.greenhouse.io/apptronik"
     },
     {
-      "name": "Apple",
-      "url": "https://jobs.apple.com/en-us/search?sort=relevance&location=united-states-USA&key=internship+software+intern"
+      "name": "Aptiv",
+      "url": "https://aptiv.wd5.myworkdayjobs.com/en-US/aptiv_careers"
     },
     {
-      "name": "Ramp",
-      "url": "https://jobs.ashbyhq.com/ramp?employmentType=Intern"
+      "name": "Astranis",
+      "url": "https://job-boards.greenhouse.io/astranis"
     },
     {
-      "name": "Stripe",
-      "url": "https://stripe.com/jobs/search?query=intern&office_locations=North+America--Atlanta&office_locations=North+America--Chicago&office_locations=North+America--Mexico+City&office_locations=North+America--New+York&office_locations=North+America--San+Francisco+Bridge+HQ&office_locations=North+America--Seattle&office_locations=North+America--South+San+Francisco&office_locations=North+America--Toronto&office_locations=North+America--Washington+DC&tags=University"
+      "name": "Base Power",
+      "url": "https://jobs.ashbyhq.com/base-power"
     },
     {
-      "name": "Wealthsimple",
-      "url": "https://jobs.lever.co/wealthsimple?commitment=Intern"
+      "name": "BD",
+      "url": "https://bdx.wd1.myworkdayjobs.com/en-US/EXTERNAL_CAREER_SITE_USA"
     },
     {
-      "name": "Palantir",
-      "url": "https://jobs.lever.co/palantir?commitment=Internship"
+      "name": "Bloom Energy",
+      "url": "https://bloomenergy.wd1.myworkdayjobs.com/en-US/bloomenergycareers"
     },
     {
-      "name": "Databricks",
-      "url": "https://www.databricks.com/company/careers/open-positions?department=University%20Recruiting&location=United%20States"
+      "name": "Boeing",
+      "url": "https://boeing.wd1.myworkdayjobs.com/en-US/EXTERNAL_CAREERS"
     },
     {
-      "name": "Netflix",
-      "url": "https://explore.jobs.netflix.net/careers?query=intern&Teams=Engineering&Teams=Engineering%20Operations&Region=ucan&domain=netflix.com&sort_by=relevance&triggerGoButton=true&pid=790302560337"
+      "name": "BorgWarner",
+      "url": "https://borgwarner.wd5.myworkdayjobs.com/en-US/BorgWarner_Careers"
     },
     {
-      "name": "Rippling",
-      "url": "https://www.rippling.com/en-GB/careers/open-roles?search=intern&department=Engineering&location%5B0%5D=New%20York%2C%20NY&location%5B1%5D=Toronto%2C%20Canada&location%5B2%5D=Seattle%2C%20WA&location%5B3%5D=San%20Francisco%2C%20CA"
+      "name": "Bose",
+      "url": "https://boseallaboutme.wd503.myworkdayjobs.com/en-US/Bose_Careers"
     },
     {
-      "name": "Citadel",
-      "url": "https://www.citadel.com/careers/open-opportunities?experience-filter=internships&location-filter=americas,chicago,greenwich,houston,miami,new-york&selected-job-sections=388,389,387,390&current_page=1&sort_order=DESC&per_page=10&action=careers_listing_filter"
+      "name": "Boston Dynamics",
+      "url": "https://bostondynamics.wd1.myworkdayjobs.com/en-US/Boston_Dynamics"
     },
     {
-      "name": "Jane Street",
-      "url": "https://www.janestreet.com/join-jane-street/open-roles/?type=internship&location=new-york"
+      "name": "Carrier",
+      "url": "https://carrier.wd5.myworkdayjobs.com/en-US/jobs"
     },
     {
-      "name": "DRW",
-      "url": "https://job-boards.greenhouse.io/drweng?keyword=intern"
+      "name": "Caterpillar",
+      "url": "https://cat.wd5.myworkdayjobs.com/en-US/CaterpillarCareers"
     },
     {
-      "name": "Two Sigma",
-      "url": "https://careers.twosigma.com/careers/OpenRoles/?5086=%5B16718737%5D&5086_format=3149&listFilterMode=1&jobRecordsPerPage=10&"
+      "name": "Commonwealth Fusion Systems",
+      "url": "https://jobs.lever.co/cfsenergy"
     },
     {
-      "name": "Hudson River Trading",
-      "url": "https://www.hudsonrivertrading.com/careers/?job-type=internship%2C"
+      "name": "Dexcom",
+      "url": "https://dexcom.wd1.myworkdayjobs.com/en-US/Dexcom"
     },
     {
-      "name": "Five Rings",
-      "url": "https://job-boards.greenhouse.io/fiveringsllc"
+      "name": "Edwards Lifesciences",
+      "url": "https://edwards.wd5.myworkdayjobs.com/en-US/edwardscareers"
     },
     {
-      "name": "Tower Research Capital",
-      "url": "https://tower-research.com/internships/#internship-opportunities"
+      "name": "Figure AI",
+      "url": "https://job-boards.greenhouse.io/figureai"
     },
     {
-      "name": "IMC Trading",
-      "url": "https://www.imc.com/us/search-careers?jobOffices=Chicago%2CNew+York&jobTypes=Intern%2CProgram+Event%2CWorking+Student&page=1"
+      "name": "Flowserve",
+      "url": "https://flowserve.wd1.myworkdayjobs.com/en-US/applied"
     },
     {
-      "name": "Optiver",
-      "url": "https://www.optiver.com/join-us/jobs/?level=internship"
+      "name": "Form Energy",
+      "url": "https://jobs.ashbyhq.com/formenergy"
     },
     {
-      "name": "SIG",
-      "url": "https://careers.sig.com/jobs?categories=Interns%20%2B%20Co-ops&page=1&locations=Bala%20Cynwyd%20(Philadelphia%20Area),Pennsylvania,United%20States%7CNew%20York,New%20York,United%20States&tags1=Quantitative%20Trading%20%2B%20Strategy%7CTechnology%20-%20Software%20Engineering"
+      "name": "GE Appliances",
+      "url": "https://haier.wd3.myworkdayjobs.com/en-US/ge_appliances"
     },
     {
-      "name": "Virtu Financial",
-      "url": "https://job-boards.greenhouse.io/virtu?departments%5B%5D=4023791002&departments%5B%5D=4042855002"
+      "name": "GE Vernova",
+      "url": "https://gevernova.wd5.myworkdayjobs.com/en-US/vernova_externalsite"
     },
     {
-      "name": "Jump Trading",
-      "url": "https://www.jumptrading.com/hr/students-new-grads"
+      "name": "General Motors",
+      "url": "https://generalmotors.wd5.myworkdayjobs.com/en-US/Careers_GM"
     },
     {
-      "name": "Jump Crypto",
-      "url": "https://jumpcrypto.com/careers"
+      "name": "Hadrian",
+      "url": "https://jobs.ashbyhq.com/hadrian-automation"
     },
     {
-      "name": "Point72",
-      "url": "https://careers.point72.com/?experience=internships&location=new%20york;chicago"
+      "name": "Helion Energy",
+      "url": "https://jobs.ashbyhq.com/helion"
     },
     {
-      "name": "Uber",
-      "url": "https://www.uber.com/us/en/careers/list/?query=intern&department=University&location=USA-California-San%20Francisco&location=USA-California-Los%20Angeles&location=USA-New%20York-New%20York"
+      "name": "Hermeus",
+      "url": "https://jobs.lever.co/hermeus"
     },
     {
-      "name": "DoorDash",
-      "url": "https://job-boards.greenhouse.io/doordashusa?keyword=intern"
+      "name": "Insulet",
+      "url": "https://insulet.wd5.myworkdayjobs.com/en-US/insuletcareers"
     },
     {
-      "name": "Roblox",
-      "url": "https://careers.roblox.com/jobs?type=internship"
+      "name": "Johnson Controls",
+      "url": "https://jci.wd5.myworkdayjobs.com/en-US/JCI"
     },
     {
-      "name": "Asana",
-      "url": "https://asana.com/jobs/university-recruiting#jobs"
+      "name": "Lucid Motors",
+      "url": "https://job-boards.greenhouse.io/lucidmotors"
     },
     {
-      "name": "Figma",
-      "url": "https://www.figma.com/careers/#job-openings"
+      "name": "Medtronic",
+      "url": "https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers"
     },
     {
-      "name": "Microsoft",
-      "url": "https://jobs.careers.microsoft.com/global/en/search?q=software&lc=Canada&lc=United%20States&et=Internship&l=en_us&pg=1&pgSz=20&o=Relevance&flt=true"
+      "name": "Northrop Grumman",
+      "url": "https://ngc.wd1.myworkdayjobs.com/en-US/Northrop_Grumman_External_Site"
     },
     {
-      "name": "Uniswap Labs",
-      "url": "https://job-boards.greenhouse.io/uniswaplabs"
+      "name": "Oshkosh Corporation",
+      "url": "https://oshkoshcorporation.wd5.myworkdayjobs.com/en-US/Oshkosh"
     },
     {
-      "name": "Coinbase",
-      "url": "https://www.coinbase.com/careers/positions?search=internship"
+      "name": "Polaris",
+      "url": "https://polaris.wd5.myworkdayjobs.com/en-US/PolarisJobs"
     },
     {
-      "name": "1Password",
-      "url": "https://jobs.ashbyhq.com/1password?departmentId=f2de0151-4926-4164-9b2a-bad9e1dd5e6e"
+      "name": "Redwood Materials",
+      "url": "https://job-boards.greenhouse.io/redwoodmaterials"
     },
     {
-      "name": "Lyft",
-      "url": "https://www.lyft.com/careers#openings"
+      "name": "Relativity Space",
+      "url": "https://job-boards.greenhouse.io/relativity"
     },
     {
-      "name": "HubSpot",
-      "url": "https://www.hubspot.com/careers/jobs?hubs_signup-cta=careers-nav-cta&page=1#office=cambridge;"
+      "name": "ResMed",
+      "url": "https://resmed.wd3.myworkdayjobs.com/en-US/ResMed_External_Careers"
     },
     {
-      "name": "HubSpot2",
-      "url": "https://app.ripplematch.com/v2/public/company/hubspot#cbp-jobs"
+      "name": "Rocket Lab",
+      "url": "https://job-boards.greenhouse.io/rocketlab"
     },
     {
-      "name": "Pinterest",
-      "url": "https://www.pinterestcareers.com/jobs/?search=&type=Intern&pagesize=20#results"
+      "name": "Rockwell Automation",
+      "url": "https://rockwellautomation.wd1.myworkdayjobs.com/en-US/External_Rockwell_Automation"
     },
     {
-      "name": "Intuit",
-      "url": "https://jobs.intuit.com/search-jobs/co-op/27595/1?glat=43.66999816894531&glon=-79.37940216064453"
+      "name": "RTX",
+      "url": "https://globalhr.wd5.myworkdayjobs.com/en-US/rec_rtx_ext_gateway"
     },
     {
-      "name": "Confluent",
-      "url": "https://careers.confluent.io/jobs/early_talent?early_talent=engineering"
+      "name": "Serve Robotics",
+      "url": "https://jobs.ashbyhq.com/serverobotics"
     },
     {
-      "name": "X",
-      "url": "https://careers.x.com/en#positions"
+      "name": "SharkNinja",
+      "url": "https://job-boards.greenhouse.io/sharkninjaoperatingllc"
     },
     {
-      "name": "xAI",
-      "url": "https://x.ai/careers/open-roles"
+      "name": "Skydio",
+      "url": "https://jobs.ashbyhq.com/skydio"
     },
     {
-      "name": "Airbnb",
-      "url": "https://careers.airbnb.com/positions/?_departments=early-career-program-intern"
+      "name": "SpaceX",
+      "url": "https://job-boards.greenhouse.io/spacex"
     },
     {
-      "name": "Snowflake",
-      "url": "https://careers.snowflake.com/us/en/university"
+      "name": "Stanley Black & Decker",
+      "url": "https://sbdinc.wd1.myworkdayjobs.com/en-US/Stanley_Black_Decker_Career_Site"
     },
     {
-      "name": "Spotify",
-      "url": "https://www.lifeatspotify.com/students?j=internship&j=early-career-program&l=new-york"
+      "name": "Stryker",
+      "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers"
     },
     {
-      "name": "Riot Games",
-      "url": "https://www.riotgames.com/en/student-internships#roles"
+      "name": "Toyota",
+      "url": "https://toyota.wd503.myworkdayjobs.com/en-US/tmna"
     },
     {
-      "name": "Bloomberg",
-      "url": "https://bloomberg.avature.net/careers/SearchJobs/?1686=%5B55479%5D&1686_format=2312&listFilterMode=1&jobRecordsPerPage=12&utm_source=website&utm_medium=mktg_site&utm_content=company_en_cta"
+      "name": "Toyota Research Institute",
+      "url": "https://jobs.lever.co/tri"
     },
     {
-      "name": "Instacart",
-      "url": "https://www.instacart.careers/current-openings"
+      "name": "Trane Technologies",
+      "url": "https://tranetechnologies.wd12.myworkdayjobs.com/en-US/Trane_Technologies_Careers"
     },
     {
-      "name": "Snap",
-      "url": "https://careers.snap.com/jobs?query=intern"
+      "name": "Varda Space Industries",
+      "url": "https://job-boards.greenhouse.io/vardaspace"
     },
     {
-      "name": "Reddit",
-      "url": "https://job-boards.greenhouse.io/reddit"
+      "name": "Xylem",
+      "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers"
     },
     {
-      "name": "Discord",
-      "url": "https://job-boards.greenhouse.io/discord"
-    },
-    {
-      "name": "Datadog",
-      "url": "https://careers.datadoghq.com/all-jobs/"
-    },
-    {
-      "name": "Atlassian",
-      "url": "https://www.atlassian.com/company/careers/all-jobs?team=Interns%2CGraduates"
-    },
-    {
-      "name": "Vercel",
-      "url": "https://job-boards.greenhouse.io/vercel"
-    },
-    {
-      "name": "Lockheed Martin",
-      "url": "https://www.lockheedmartinjobs.com/internship-jobs"
-    },
-    {
-      "name": "Royal Bank of Canada",
-      "url": "https://jobs.rbc.com/ca/en/featuredopportunities/student-early-talent-jobs"
-    },
-    { "name": "Amazon", "url": "https://www.amazon.jobs/en/teams/internships-for-students" },
-    { "name": "Anthropic", "url": "https://job-boards.greenhouse.io/anthropic" },
-    { "name": "AWS", "url": "https://www.amazon.jobs/content/en/teams/amazon-web-services/internships" },
-    { "name": "Checkr", "url": "https://job-boards.greenhouse.io/checkr" },
-    { "name": "Coursera", "url": "https://job-boards.greenhouse.io/coursera" },
-    { "name": "Cruise", "url": "https://getcruise.com/careers" },
-    { "name": "Dropbox", "url": "https://www.dropbox.jobs/en/emerging-talent/" },
-    { "name": "Etsy", "url": "https://careers.etsy.com/us/en/search-results?keywords=intern" },
-    { "name": "Facebook (Meta)", "url": "https://www.metacareers.com/jobs?roles[0]=Internship&q=software" },
-    { "name": "Flexport", "url": "https://www.flexport.com/careers/" },
-    { "name": "GitHub", "url": "https://github.careers/" },
-    { "name": "Gusto", "url": "https://gusto.com/about/careers" },
-    { "name": "HashiCorp", "url": "https://www.hashicorp.com/en/careers" },
-    { "name": "Instagram (Meta)", "url": "https://www.metacareers.com/jobs?roles[0]=Internship&q=software" },
-    { "name": "Khan Academy", "url": "https://www.khanacademy.org/careers" },
-    { "name": "LinkedIn", "url": "https://careers.linkedin.com/" },
-    { "name": "Medium", "url": "https://medium.com/jobs-at-medium" },
-    { "name": "Mozilla", "url": "https://www.mozilla.org/en-US/careers/" },
-    { "name": "Oculus (Meta)", "url": "https://www.metacareers.com/jobs?roles[0]=Internship&q=software" },
-    { "name": "OpenAI", "url": "https://openai.com/careers/" },
-    { "name": "Peloton", "url": "https://careers.onepeloton.com/" },
-    { "name": "Postmates (Uber)", "url": "https://www.uber.com/us/en/careers/list/?query=intern" },
-    { "name": "Quora", "url": "https://www.quora.com/careers" },
-    { "name": "Robinhood", "url": "https://careers.robinhood.com/" },
-    { "name": "Salesforce", "url": "https://careers.salesforce.com/en/jobs/?search=intern" },
-    { "name": "Segment (Twilio)", "url": "https://www.twilio.com/en-us/company/jobs" },
-    { "name": "Slack (Salesforce)", "url": "https://careers.salesforce.com/en/jobs/?search=intern" },
-    { "name": "SpaceX", "url": "https://www.spacex.com/careers/" },
-    { "name": "Square (Block)", "url": "https://block.xyz/careers" },
-    { "name": "Tesla", "url": "https://www.tesla.com/careers/search/?query=intern" },
-    { "name": "Thumbtack", "url": "https://www.thumbtack.com/careers/" },
-    { "name": "TikTok", "url": "https://careers.tiktok.com/" },
-    { "name": "Twilio", "url": "https://www.twilio.com/en-us/company/jobs" },
-    { "name": "Twitch", "url": "https://www.twitch.tv/jobs/en/" },
-    { "name": "Twitter (X)", "url": "https://careers.x.com/en#positions" },
-    { "name": "Udemy", "url": "https://about.udemy.com/careers/" },
-    { "name": "Waymo", "url": "https://waymo.com/careers/" },
-    { "name": "Whatsapp (Meta)", "url": "https://www.metacareers.com/jobs?roles[0]=Internship&q=software" },
-    { "name": "Yelp", "url": "https://www.yelp.careers/us/en" },
-    { "name": "Zoom", "url": "https://careers.zoom.us/" },
-    { "name": "Slack", "url": "https://slack.com/careers/type/intern#openings" },
-    { "name": "JetBrains", "url": "https://internship.jetbrains.com/" }
+      "name": "Zoox",
+      "url": "https://jobs.lever.co/zoox"
+    }
   ]
 }

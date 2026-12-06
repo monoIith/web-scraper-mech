@@ -1,0 +1,7 @@
+mechanical-engineering-job-posting-tracker-main/
+.env
+venv/
+logs/
+.pytest_cache/
+__pycache__/
+*.pyc

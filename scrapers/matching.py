@@ -29,26 +29,35 @@ class _KeywordPattern:
 
 
 class KeywordMatcher:
-    """Matches candidates against the configured role + internship keywords."""
+    """Matches candidates against configured role and exclusion keywords."""
 
     def __init__(self, keywords: KeywordConfig):
         self._role_patterns = self._build_patterns(keywords.role_keywords)
-        self._internship_patterns = self._build_patterns(keywords.internship_keywords)
+        self._exclude_patterns = self._build_patterns(keywords.exclude_keywords)
+        self._context_exclude_patterns = self._build_patterns(
+            keywords.context_exclude_keywords
+        )
 
     def match_candidate(self, candidate: JobCandidate) -> KeywordMatchResult | None:
-        """Match the title first, then title + same-card context as a fallback."""
+        """Require a title role match and reject excluded title or card-context terms."""
         normalized_title = normalize_text(candidate.title_text)
+        if not normalized_title:
+            return None
+
+        if self._find_matches(normalized_title, self._exclude_patterns):
+            return None
+
+        if self._context_exclude_patterns:
+            normalized_context = normalize_text(candidate.context_text)
+            if normalized_context and self._find_matches(
+                normalized_context, self._context_exclude_patterns
+            ):
+                return None
+
         title_roles = self._find_matches(normalized_title, self._role_patterns)
-        title_internships = self._find_matches(
-            normalized_title, self._internship_patterns
-        )
-        # Require both a role keyword and an internship keyword to appear
-        # within the title text itself. Same-card context is no longer used
-        # as a fallback for classification.
-        if title_roles and title_internships:
+        if title_roles:
             return KeywordMatchResult(
                 matched_role_keywords=tuple(title_roles),
-                matched_internship_keywords=tuple(title_internships),
                 used_context=False,
             )
 

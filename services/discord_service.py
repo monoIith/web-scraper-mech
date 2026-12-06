@@ -37,7 +37,7 @@ class DiscordService:
             return False
 
         payload = {
-            "username": "SWE Internship Bot",
+            "username": "Mech Eng Jobs Bot",
             "embeds": [job.to_discord_embed()],
         }
 

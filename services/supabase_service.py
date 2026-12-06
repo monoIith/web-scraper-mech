@@ -56,11 +56,15 @@ class SupabaseService:
         if key_role and key_role != "service_role":
             raise ValueError(
                 "SUPABASE_KEY is a Supabase %s JWT, but this scraper needs a service_role key "
-                "to write to swe_internship_postings without RLS failures." % key_role
+                "to write to %s without RLS failures." % (key_role, settings.TABLE_NAME)
             )
             
+        supabase_url = settings.SUPABASE_URL.strip().rstrip("/")
+        if supabase_url.endswith("/rest/v1"):
+            supabase_url = supabase_url[: -len("/rest/v1")]
+
         self.client: Client = create_client(
-            settings.SUPABASE_URL,
+            supabase_url,
             settings.SUPABASE_KEY
         )
         self.table = self.client.table(settings.TABLE_NAME)

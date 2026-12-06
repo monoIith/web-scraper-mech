@@ -58,13 +58,17 @@ class JobPosting(BaseModel):
 
     def to_discord_embed(self) -> dict:
         """Convert to Discord embed format."""
+        fields = [
+            {"name": "Company", "value": self.company, "inline": True},
+        ]
+        if self.location:
+            fields.append({"name": "Location", "value": self.location, "inline": True})
+
         return {
             "title": self.title,
             "url": str(self.url),
             "color": 0x00B4D8,
-            "fields": [
-                {"name": "Company", "value": self.company, "inline": True},
-            ],
+            "fields": fields,
             "timestamp": self.scraped_at.isoformat(),
         }
 

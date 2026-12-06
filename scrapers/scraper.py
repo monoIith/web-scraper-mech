@@ -1,5 +1,5 @@
 """
-Unified scraper for SWE internship job postings.
+Unified scraper for Mechanical Engineering job postings.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ __all__ = ["Scraper", "extract_candidates_from_html"]
 
 
 class Scraper:
-    """Scraper for SWE internship job postings using layered raw-page extraction."""
+    """Scraper for Mechanical Engineering job postings using layered raw-page extraction."""
 
     def __init__(self, company_name: str, careers_url: str):
         self.company_name = company_name

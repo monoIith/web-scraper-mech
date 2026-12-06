@@ -1,4 +1,4 @@
-name: Scrape SWE Internship Jobs
+name: Scrape Mechanical Engineering Jobs
 
 on:
   workflow_dispatch:  # Allow manual triggering

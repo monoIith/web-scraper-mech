@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Main orchestrator for the SWE internship job scraping system.
+Main orchestrator for the Mechanical Engineering job scraping system.
 """
 from __future__ import annotations
 
@@ -220,12 +220,12 @@ class JobScrapingOrchestrator:
         """Cleanup old job postings."""
         if settings.IS_GITHUB_ACTIONS:
             self.logger.info("Running cleanup of old jobs...")
-            await self.supabase.cleanup_old_jobs(days_to_keep=30)
+            await self.supabase.cleanup_old_jobs(days_to_keep=90)
 
     async def run(self, company_filter: str | None = None):
         """Main execution method."""
         start_time = datetime.now()
-        self.logger.info("Starting SWE Internship Job Scraper")
+        self.logger.info("Starting Mechanical Engineering Job Scraper")
 
         if company_filter:
             self.logger.info(f"Company filter: '{company_filter}'")
@@ -248,7 +248,7 @@ class JobScrapingOrchestrator:
 
 def parse_args() -> argparse.Namespace:
     """Parse command line arguments."""
-    parser = argparse.ArgumentParser(description="SWE Internship Job Scraper")
+    parser = argparse.ArgumentParser(description="Mechanical Engineering Job Scraper")
     parser.add_argument(
         "--no-discord",
         action="store_true",

@@ -41,7 +41,7 @@ class Settings:
     # Supabase
     SUPABASE_URL = os.getenv("SUPABASE_URL")
     SUPABASE_KEY = os.getenv("SUPABASE_KEY")
-    TABLE_NAME = "swe_internship_postings"
+    TABLE_NAME = "mech_eng_postings"
     
     # Scraper settings
     HEADLESS = _env_bool("HEADLESS", True)
@@ -80,9 +80,7 @@ class Settings:
     IS_GITHUB_ACTIONS = os.getenv("GITHUB_ACTIONS", "").lower() == "true"
     
     # Companies that should use their main careers page URL when no specific job link is found
-    COMPANIES_USE_MAIN_URL = [
-        "Netflix",
-    ]
+    COMPANIES_USE_MAIN_URL: list[str] = []
     
     # Companies with aggressive anti-bot protection - these may fail frequently
     # They use Cloudflare Turnstile or similar that blocks automated browsers

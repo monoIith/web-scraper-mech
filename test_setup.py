@@ -18,7 +18,7 @@ load_dotenv()
 
 def check_setup():
     """Verify the local setup is correct."""
-    print("Checking SWE Internship Scraper setup...\n")
+    print("Checking Mechanical Engineering Jobs Scraper setup...\n")
 
     issues: list[str] = []
 
@@ -115,8 +115,12 @@ def _check_json_config(path_str: str, issues: list[str]):
         print(f"OK  Company URLs configured: {company_count}")
     elif path_str.endswith("keywords.json"):
         role_count = len(data.get("role_keywords", []))
-        internship_count = len(data.get("internship_keywords", []))
-        print(f"OK  Keywords configured: {role_count} role, {internship_count} internship")
+        exclude_count = len(data.get("exclude_keywords", []))
+        context_exclude_count = len(data.get("context_exclude_keywords", []))
+        print(
+            f"OK  Keywords configured: {role_count} role, "
+            f"{exclude_count} title-exclude, {context_exclude_count} context-exclude"
+        )
 
 
 def _extract_supabase_key_role(supabase_key: str):

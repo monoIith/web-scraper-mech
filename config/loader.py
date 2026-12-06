@@ -28,13 +28,15 @@ class KeywordConfig:
     """Validated keyword configuration."""
 
     role_keywords: tuple[str, ...]
-    internship_keywords: tuple[str, ...]
+    exclude_keywords: tuple[str, ...] = ()
+    context_exclude_keywords: tuple[str, ...] = ()
 
     def as_dict(self) -> dict[str, list[str]]:
-        """Return the keyword lists in the existing scraper shape."""
+        """Return the keyword lists in dictionary form."""
         return {
             "role_keywords": list(self.role_keywords),
-            "internship_keywords": list(self.internship_keywords),
+            "exclude_keywords": list(self.exclude_keywords),
+            "context_exclude_keywords": list(self.context_exclude_keywords),
         }
 
 
@@ -107,13 +109,23 @@ def _parse_keywords(data: Any) -> KeywordConfig:
         raise ConfigError("Keyword config must be a JSON object")
 
     role_keywords = _parse_keyword_list(data.get("role_keywords"), "role_keywords")
-    internship_keywords = _parse_keyword_list(
-        data.get("internship_keywords"), "internship_keywords"
+    exclude_keywords = _parse_optional_keyword_list(
+        data.get("exclude_keywords"), "exclude_keywords"
+    )
+    context_exclude_keywords = _parse_optional_keyword_list(
+        data.get("context_exclude_keywords"), "context_exclude_keywords"
     )
     return KeywordConfig(
         role_keywords=role_keywords,
-        internship_keywords=internship_keywords,
+        exclude_keywords=exclude_keywords,
+        context_exclude_keywords=context_exclude_keywords,
     )
+
+
+def _parse_optional_keyword_list(raw_value: Any, field_name: str) -> tuple[str, ...]:
+    if raw_value is None:
+        return ()
+    return _parse_keyword_list(raw_value, field_name)
 
 
 def _parse_keyword_list(raw_value: Any, field_name: str) -> tuple[str, ...]:

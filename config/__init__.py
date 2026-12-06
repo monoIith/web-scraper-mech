@@ -1,5 +1,5 @@
 """
-Configuration module for the SWE internship scraper.
+Configuration module for the Mechanical Engineering jobs scraper.
 """
 from .loader import AppConfig, CompanyConfig, ConfigError, KeywordConfig, load_app_config
 from .settings import settings

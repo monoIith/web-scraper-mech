@@ -48,7 +48,7 @@ def _supabase_key_role(supabase_key: str) -> Optional[str]:
 class SupabaseService:
     """Service for interacting with Supabase database"""
     
-    def __init__(self):
+    def __init__(self, table_name: str = settings.TABLE_NAME):
         if not settings.SUPABASE_URL or not settings.SUPABASE_KEY:
             raise ValueError("Supabase credentials not configured")
 
@@ -56,7 +56,7 @@ class SupabaseService:
         if key_role and key_role != "service_role":
             raise ValueError(
                 "SUPABASE_KEY is a Supabase %s JWT, but this scraper needs a service_role key "
-                "to write to %s without RLS failures." % (key_role, settings.TABLE_NAME)
+                "to write to %s without RLS failures." % (key_role, table_name)
             )
             
         supabase_url = settings.SUPABASE_URL.strip().rstrip("/")
@@ -67,9 +67,10 @@ class SupabaseService:
             supabase_url,
             settings.SUPABASE_KEY
         )
-        self.table = self.client.table(settings.TABLE_NAME)
+        self.table_name = table_name
+        self.table = self.client.table(self.table_name)
         self._existing_hashes: Optional[Set[str]] = None
-        self.logger = logger.bind(service="supabase")
+        self.logger = logger.bind(service=f"supabase:{self.table_name}")
     
     async def initialize(self):
         """Initialize the service and cache existing job hashes"""

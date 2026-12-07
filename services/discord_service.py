@@ -13,11 +13,21 @@ from config.settings import settings
 from models.job_posting import JobPosting
 
 
+_UNSET = object()
+
+
 class DiscordService:
     """Service for sending Discord notifications via webhook."""
 
-    def __init__(self):
-        self.webhook_url = settings.DISCORD_WEBHOOK_URL
+    def __init__(
+        self,
+        webhook_url: str | None | object = _UNSET,
+        username: str = "Mech Eng Jobs Bot",
+    ):
+        self.webhook_url = (
+            settings.DISCORD_WEBHOOK_URL if webhook_url is _UNSET else webhook_url
+        )
+        self.username = username
         self.rate_limit_delay = settings.NOTIFICATION_DELAY_SECONDS
         self._client: httpx.AsyncClient | None = None
 
@@ -37,7 +47,7 @@ class DiscordService:
             return False
 
         payload = {
-            "username": "Mech Eng Jobs Bot",
+            "username": self.username,
             "embeds": [job.to_discord_embed()],
         }
 

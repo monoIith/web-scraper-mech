@@ -27,8 +27,11 @@ class FakeSupabaseService:
 class FakeDiscordService:
     def __init__(self):
         self.closed = False
+        self.webhook_url = "https://discord.com/api/webhooks/fake/token"
+        self.sent_jobs = []
 
     async def send_multiple_notifications(self, jobs):
+        self.sent_jobs.extend(jobs)
         return len(jobs)
 
     async def aclose(self):
@@ -125,3 +128,60 @@ async def test_orchestrator_filters_companies_case_insensitively():
 
     assert list(jobs_by_company) == ["Anduril"]
     assert jobs_by_company["Anduril"][0].title == "Anduril Mechanical Engineer"
+
+
+@pytest.mark.asyncio
+async def test_orchestrator_routes_confirmed_new_grad_jobs_to_second_table_and_webhook():
+    main_db = FakeSupabaseService()
+    new_grad_db = FakeSupabaseService()
+    main_discord = FakeDiscordService()
+    new_grad_discord = FakeDiscordService()
+
+    orchestrator = JobScrapingOrchestrator(
+        enable_discord=True,
+        app_config=AppConfig(
+            companies=(CompanyConfig(name="Anduril", url="https://example.com/anduril"),),
+            keywords=KeywordConfig(
+                role_keywords=("mechanical", "test"),
+                new_grad_keywords=("engineer i", "new grad", "early career"),
+            ),
+        ),
+        supabase_service=main_db,
+        discord_service=main_discord,
+        new_grad_supabase_service=new_grad_db,
+        new_grad_discord_service=new_grad_discord,
+    )
+
+    jobs_by_company = {
+        "Anduril": [
+            JobPosting(
+                company="Anduril",
+                title="Mechanical Engineer",
+                url="https://example.com/1",
+                location="Costa Mesa, CA",
+            ),
+            JobPosting(
+                company="Anduril",
+                title="Mechanical Engineer I",
+                url="https://example.com/2",
+                location="Costa Mesa, CA",
+            ),
+            JobPosting(
+                company="Anduril",
+                title="2026 Early Career Test Engineer",
+                url="https://example.com/3",
+                location="Atlanta, GA",
+            ),
+        ]
+    }
+
+    new_jobs = await orchestrator.process_and_store_jobs(jobs_by_company)
+    await orchestrator.send_notifications(new_jobs)
+    new_grad_jobs = await orchestrator.process_and_store_new_grad_jobs(jobs_by_company)
+    await orchestrator.send_new_grad_notifications(new_grad_jobs)
+
+    assert len(main_discord.sent_jobs) == 3
+    assert [job.title for job in new_grad_discord.sent_jobs] == [
+        "2026 Early Career Test Engineer",
+        "Mechanical Engineer I",
+    ]

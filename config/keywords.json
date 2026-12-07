@@ -29,6 +29,7 @@
     "engineer 1",
     "new grad",
     "early career",
+    "early",
     "rotational engineer",
     "mep",
     "hvac",
@@ -250,7 +251,9 @@
     "co-op",
     "co-ops",
     "coop",
+    "temporary",
     "senior",
+    "Welder",
     "sr",
     "staff",
     "principal",
@@ -264,6 +267,15 @@
     "operators"
   ],
   "context_exclude_keywords": [],
+  "new_grad_keywords": [
+    "eit",
+    "engineer in training",
+    "engineer i",
+    "engineer 1",
+    "new grad",
+    "early career",
+    "early"
+  ],
   "allowed_countries": [
     "US",
     "CA",

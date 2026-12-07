@@ -14,6 +14,7 @@ from loguru import logger
 from config.loader import AppConfig, CompanyConfig, ConfigError, load_app_config
 from config.settings import settings
 from models.job_posting import JobPosting
+from scrapers.matching import KeywordMatcher
 from scrapers.result import ScrapeResult, ScrapeStatus
 from scrapers.scraper import Scraper
 from services.discord_service import DiscordService
@@ -30,6 +31,8 @@ class JobScrapingOrchestrator:
         app_config: AppConfig | None = None,
         supabase_service: SupabaseService | None = None,
         discord_service: DiscordService | None = None,
+        new_grad_supabase_service: SupabaseService | None = None,
+        new_grad_discord_service: DiscordService | None = None,
     ):
         setup_logger(settings)
         self.logger = logger.bind(company="System")
@@ -43,8 +46,24 @@ class JobScrapingOrchestrator:
 
         self.companies = self.app_config.companies
         self.keywords = self.app_config.keywords
-        self.supabase = supabase_service or SupabaseService()
-        self.discord = discord_service or DiscordService()
+        self.supabase = supabase_service or SupabaseService(table_name=settings.TABLE_NAME)
+        self.new_grad_supabase = new_grad_supabase_service or (
+            SupabaseService(table_name=settings.NEW_GRAD_TABLE_NAME)
+            if supabase_service is None
+            else None
+        )
+        self.discord = discord_service or DiscordService(
+            webhook_url=settings.DISCORD_WEBHOOK_URL,
+            username="Mech Eng Jobs Bot",
+        )
+        self.new_grad_discord = new_grad_discord_service or (
+            DiscordService(
+                webhook_url=settings.NEW_GRAD_DISCORD_WEBHOOK_URL,
+                username="Mech Eng New Grad Bot",
+            )
+            if discord_service is None
+            else None
+        )
         self.last_scrape_results: list[ScrapeResult] = []
 
         if not enable_discord:
@@ -53,6 +72,8 @@ class JobScrapingOrchestrator:
     async def initialize(self):
         """Initialize all services."""
         await self.supabase.initialize()
+        if self.new_grad_supabase is not None:
+            await self.new_grad_supabase.initialize()
 
     async def scrape_company(self, company: CompanyConfig) -> list[JobPosting]:
         """Scrape jobs from a single company."""
@@ -175,27 +196,81 @@ class JobScrapingOrchestrator:
         self.logger.info(f"Added {len(new_jobs)} new jobs to database")
         return new_jobs
 
+    def filter_new_grad_jobs(
+        self, jobs_by_company: dict[str, list[JobPosting]]
+    ) -> list[JobPosting]:
+        """Filter scraped postings for confirmed new-grad/early-career titles."""
+        if not self.keywords.new_grad_keywords:
+            return []
+
+        matcher = KeywordMatcher(self.keywords)
+        return [
+            job
+            for company_jobs in jobs_by_company.values()
+            for job in company_jobs
+            if matcher.matches_new_grad_title(job.title)
+        ]
+
+    async def process_and_store_new_grad_jobs(
+        self, jobs_by_company: dict[str, list[JobPosting]]
+    ) -> list[JobPosting]:
+        """Filter for confirmed new-grad jobs and store new ones in the new-grad table."""
+        if self.new_grad_supabase is None:
+            return []
+
+        confirmed_jobs = self.filter_new_grad_jobs(jobs_by_company)
+        if not confirmed_jobs:
+            return []
+
+        new_grad_jobs = await self.new_grad_supabase.insert_multiple_jobs(confirmed_jobs)
+        self.logger.info(
+            f"Added {len(new_grad_jobs)} new confirmed new-grad jobs to database"
+        )
+        return new_grad_jobs
+
     async def send_notifications(self, new_jobs: list[JobPosting]):
         """Send Discord notifications for new jobs."""
-        if not new_jobs:
-            self.logger.info("No new jobs found - skipping Discord notifications")
+        await self._send_notifications_to(self.discord, new_jobs, "new jobs")
+
+    async def send_new_grad_notifications(self, new_grad_jobs: list[JobPosting]):
+        """Send Discord notifications for confirmed new-grad jobs."""
+        if self.new_grad_discord is None:
+            return
+        await self._send_notifications_to(
+            self.new_grad_discord, new_grad_jobs, "new confirmed new-grad jobs"
+        )
+
+    async def _send_notifications_to(
+        self,
+        discord_service: DiscordService,
+        jobs: list[JobPosting],
+        label: str,
+    ):
+        if not jobs:
+            self.logger.info(f"No {label} found - skipping Discord notifications")
             return
 
         if not self.enable_discord:
             self.logger.info(
-                f"Discord disabled - would have sent {len(new_jobs)} notifications"
+                f"Discord disabled - would have sent {len(jobs)} notifications ({label})"
             )
-            for job in new_jobs:
+            for job in jobs:
                 self.logger.info(f"  - {job.company}: {job.title}")
             return
 
-        new_jobs.sort(key=lambda job: (job.company, job.title))
-        self.logger.info(f"Sending notifications for {len(new_jobs)} new jobs")
-
-        successful = await self.discord.send_multiple_notifications(new_jobs)
-        if successful < len(new_jobs):
+        if not getattr(discord_service, "webhook_url", None):
             self.logger.warning(
-                f"Only {successful}/{len(new_jobs)} notifications were sent successfully"
+                f"Discord webhook URL not configured for {label} - skipping notifications"
+            )
+            return
+
+        jobs.sort(key=lambda job: (job.company, job.title))
+        self.logger.info(f"Sending notifications for {len(jobs)} {label}")
+
+        successful = await discord_service.send_multiple_notifications(jobs)
+        if successful < len(jobs):
+            self.logger.warning(
+                f"Only {successful}/{len(jobs)} notifications ({label}) were sent successfully"
             )
 
     async def print_stats(self):
@@ -221,6 +296,8 @@ class JobScrapingOrchestrator:
         if settings.IS_GITHUB_ACTIONS:
             self.logger.info("Running cleanup of old jobs...")
             await self.supabase.cleanup_old_jobs(days_to_keep=90)
+            if self.new_grad_supabase is not None:
+                await self.new_grad_supabase.cleanup_old_jobs(days_to_keep=90)
 
     async def run(self, company_filter: str | None = None):
         """Main execution method."""
@@ -235,6 +312,9 @@ class JobScrapingOrchestrator:
             jobs_by_company = await self.run_all_scrapers(company_filter)
             new_jobs = await self.process_and_store_jobs(jobs_by_company)
             await self.send_notifications(new_jobs)
+            if self.new_grad_supabase is not None:
+                new_grad_jobs = await self.process_and_store_new_grad_jobs(jobs_by_company)
+                await self.send_new_grad_notifications(new_grad_jobs)
             await self.cleanup_old_data()
 
             execution_time = (datetime.now() - start_time).total_seconds()
@@ -244,6 +324,8 @@ class JobScrapingOrchestrator:
             sys.exit(1)
         finally:
             await self.discord.aclose()
+            if self.new_grad_discord is not None:
+                await self.new_grad_discord.aclose()
 
 
 def parse_args() -> argparse.Namespace:

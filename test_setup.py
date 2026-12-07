@@ -44,6 +44,10 @@ def check_setup():
                 print(f"OK  {variable_name} set")
             else:
                 issues.append(f"{variable_name} missing from .env")
+        if os.getenv("NEW_GRAD_DISCORD_WEBHOOK_URL"):
+            print("OK  NEW_GRAD_DISCORD_WEBHOOK_URL set")
+        else:
+            print("WARN NEW_GRAD_DISCORD_WEBHOOK_URL not set (new-grad webhook disabled)")
 
         supabase_key = os.getenv("SUPABASE_KEY")
         if supabase_key:
@@ -117,9 +121,11 @@ def _check_json_config(path_str: str, issues: list[str]):
         role_count = len(data.get("role_keywords", []))
         exclude_count = len(data.get("exclude_keywords", []))
         context_exclude_count = len(data.get("context_exclude_keywords", []))
+        new_grad_count = len(data.get("new_grad_keywords", []))
         print(
             f"OK  Keywords configured: {role_count} role, "
-            f"{exclude_count} title-exclude, {context_exclude_count} context-exclude"
+            f"{exclude_count} title-exclude, {context_exclude_count} context-exclude, "
+            f"{new_grad_count} new-grad"
         )
 
 

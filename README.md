@@ -80,12 +80,21 @@ Edit `config/keywords.json` to fine-tune job filtering:
     "director"
   ],
   "context_exclude_keywords": [],
+  "new_grad_keywords": [
+    "eit",
+    "engineer in training",
+    "engineer i",
+    "engineer 1",
+    "new grad",
+    "early career",
+    "early"
+  ],
   "allowed_countries": ["US", "CA", "GB"],
   "allow_unknown_location": false
 }
 ```
 
-**How it works:** a posting candidate must match at least one `role_keywords` entry in its title, match zero `exclude_keywords` in its title, match zero `context_exclude_keywords` in its same-card context metadata, and (when `allowed_countries` is non-empty) match an allowed country (`US`, `CA`, `GB`).
+**How it works:** a posting candidate must match at least one `role_keywords` entry in its title, match zero `exclude_keywords` in its title, match zero `context_exclude_keywords` in its same-card context metadata, and (when `allowed_countries` is non-empty) match an allowed country (`US`, `CA`, `GB`). Matching postings are stored in `mech_eng_postings` and sent to `DISCORD_WEBHOOK_URL`; postings whose titles also match `new_grad_keywords` are stored in `mech_eng_new_grad_postings` and sent to `NEW_GRAD_DISCORD_WEBHOOK_URL`.
 
 ### Site Profiles
 
@@ -114,6 +123,7 @@ Create a `.env` file with:
 ```env
 # Discord
 DISCORD_WEBHOOK_URL=your_discord_webhook_url
+NEW_GRAD_DISCORD_WEBHOOK_URL=your_new_grad_discord_webhook_url
 
 # Supabase
 SUPABASE_URL=your_supabase_url

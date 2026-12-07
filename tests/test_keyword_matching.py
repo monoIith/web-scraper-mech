@@ -175,3 +175,31 @@ def test_configured_keywords_match_entry_level_genres_and_filter_noise():
             )
         )
         assert result is None, f"Expected rejection for {title!r} ({context!r})"
+
+
+def test_new_grad_title_matcher_matches_confirmed_new_grad_terms():
+    config_dir = Path(__file__).resolve().parent.parent / "config"
+    app_config = load_app_config(
+        companies_path=config_dir / "company_urls.json",
+        keywords_path=config_dir / "keywords.json",
+    )
+    matcher = KeywordMatcher(app_config.keywords)
+
+    for title in (
+        "Mechanical Engineer I",
+        "Thermal Engineer 1",
+        "Mechanical Engineer (EIT)",
+        "Engineer in Training - Propulsion",
+        "New Grad Robotics Hardware Engineer",
+        "2026 Early Career Test & Evaluation Engineer",
+        "Early Talent Manufacturing Engineer",
+    ):
+        assert matcher.matches_new_grad_title(title) is True, f"Expected new-grad match: {title!r}"
+
+    for title in (
+        "Mechanical Engineer",
+        "Mechanical Engineer II",
+        "Manufacturing Engineer",
+        "Yearly Planning Engineer",
+    ):
+        assert matcher.matches_new_grad_title(title) is False, f"Unexpected new-grad match: {title!r}"

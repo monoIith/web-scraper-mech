@@ -30,6 +30,7 @@ class KeywordConfig:
     role_keywords: tuple[str, ...]
     exclude_keywords: tuple[str, ...] = ()
     context_exclude_keywords: tuple[str, ...] = ()
+    new_grad_keywords: tuple[str, ...] = ()
     allowed_countries: tuple[str, ...] = ()
     allow_unknown_location: bool = True
 
@@ -39,6 +40,7 @@ class KeywordConfig:
             "role_keywords": list(self.role_keywords),
             "exclude_keywords": list(self.exclude_keywords),
             "context_exclude_keywords": list(self.context_exclude_keywords),
+            "new_grad_keywords": list(self.new_grad_keywords),
             "allowed_countries": list(self.allowed_countries),
             "allow_unknown_location": self.allow_unknown_location,
         }
@@ -119,6 +121,9 @@ def _parse_keywords(data: Any) -> KeywordConfig:
     context_exclude_keywords = _parse_optional_keyword_list(
         data.get("context_exclude_keywords"), "context_exclude_keywords"
     )
+    new_grad_keywords = _parse_optional_keyword_list(
+        data.get("new_grad_keywords"), "new_grad_keywords"
+    )
     allowed_countries = tuple(
         code.upper()
         for code in _parse_optional_keyword_list(
@@ -133,6 +138,7 @@ def _parse_keywords(data: Any) -> KeywordConfig:
         role_keywords=role_keywords,
         exclude_keywords=exclude_keywords,
         context_exclude_keywords=context_exclude_keywords,
+        new_grad_keywords=new_grad_keywords,
         allowed_countries=allowed_countries,
         allow_unknown_location=raw_allow_unknown,
     )

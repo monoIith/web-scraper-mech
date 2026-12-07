@@ -37,11 +37,13 @@ class Settings:
     
     # Discord
     DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
+    NEW_GRAD_DISCORD_WEBHOOK_URL = os.getenv("NEW_GRAD_DISCORD_WEBHOOK_URL")
     
     # Supabase
     SUPABASE_URL = os.getenv("SUPABASE_URL")
     SUPABASE_KEY = os.getenv("SUPABASE_KEY")
     TABLE_NAME = "mech_eng_postings"
+    NEW_GRAD_TABLE_NAME = "mech_eng_new_grad_postings"
     
     # Scraper settings
     HEADLESS = _env_bool("HEADLESS", True)

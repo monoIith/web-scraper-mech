@@ -52,6 +52,7 @@ jobs:
       env:
         # Discord
         DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        NEW_GRAD_DISCORD_WEBHOOK_URL: ${{ secrets.NEW_GRAD_DISCORD_WEBHOOK_URL }}
         
         # Supabase
         SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

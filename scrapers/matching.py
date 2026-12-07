@@ -38,8 +38,18 @@ class KeywordMatcher:
         self._context_exclude_patterns = self._build_patterns(
             keywords.context_exclude_keywords
         )
+        self._new_grad_patterns = self._build_patterns(keywords.new_grad_keywords)
         self._allowed_countries = keywords.allowed_countries
         self._allow_unknown_location = keywords.allow_unknown_location
+
+    def matches_new_grad_title(self, title: str) -> bool:
+        """Return True when title contains any confirmed new-grad keyword."""
+        if not self._new_grad_patterns:
+            return False
+        normalized_title = normalize_text(title)
+        if not normalized_title:
+            return False
+        return bool(self._find_matches(normalized_title, self._new_grad_patterns))
 
     def match_candidate(self, candidate: JobCandidate) -> KeywordMatchResult | None:
         """Require a title role match, no excluded keywords, and an allowed location."""

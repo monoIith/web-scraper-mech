@@ -267,12 +267,14 @@
     "operators"
   ],
   "context_exclude_keywords": [],
+  "_new_grad_keywords_note": "Edit new_grad_keywords below to control which matched jobs go to mech_eng_new_grad_postings and NEW_GRAD_DISCORD_WEBHOOK_URL (JSON does not allow // comments).",
   "new_grad_keywords": [
     "eit",
     "engineer in training",
     "engineer i",
     "engineer 1",
     "new grad",
+    "engineer-1",
     "early career",
     "early"
   ],

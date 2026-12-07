@@ -38,6 +38,7 @@ class KeywordMatcher:
         self._context_exclude_patterns = self._build_patterns(
             keywords.context_exclude_keywords
         )
+        # Patterns loaded from config/keywords.json -> "new_grad_keywords"
         self._new_grad_patterns = self._build_patterns(keywords.new_grad_keywords)
         self._allowed_countries = keywords.allowed_countries
         self._allow_unknown_location = keywords.allow_unknown_location

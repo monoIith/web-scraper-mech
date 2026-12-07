@@ -200,6 +200,7 @@ class JobScrapingOrchestrator:
         self, jobs_by_company: dict[str, list[JobPosting]]
     ) -> list[JobPosting]:
         """Filter scraped postings for confirmed new-grad/early-career titles."""
+        # To add/edit these terms, update "new_grad_keywords" in config/keywords.json.
         if not self.keywords.new_grad_keywords:
             return []
 
